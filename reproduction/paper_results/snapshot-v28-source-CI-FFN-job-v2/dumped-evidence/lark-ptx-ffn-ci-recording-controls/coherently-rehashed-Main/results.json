@@ -1,0 +1,8 @@
+{
+  "name": "coherently-rehashed-Main",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Main/translations/reference do not regenerate from actual input bytes",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "cb33a83db3412627be99c13f0c77f2a7104e37ca4357319d47c3fbaf3828b257"
+}

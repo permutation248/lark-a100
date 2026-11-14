@@ -1,0 +1,8 @@
+{
+  "name": "intermediate-dtype-changed",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "734a9b1847d14d97a5c02e634b9e0a14e075d1fdfccb74ca28aa0b11ed20f3bf"
+}

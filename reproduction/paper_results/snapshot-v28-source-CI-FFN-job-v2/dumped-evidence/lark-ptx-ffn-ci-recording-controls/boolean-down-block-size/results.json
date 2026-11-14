@@ -1,0 +1,8 @@
+{
+  "name": "boolean-down-block-size",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "21a2633a3f1187e0b6fdf3fda118d6718bd50ee7f4107e2f9f2d20c539ec0100"
+}

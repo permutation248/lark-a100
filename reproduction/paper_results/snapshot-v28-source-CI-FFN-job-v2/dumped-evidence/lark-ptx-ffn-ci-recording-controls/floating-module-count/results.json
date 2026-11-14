@@ -1,0 +1,8 @@
+{
+  "name": "floating-module-count",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recording proof/experiment scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "98c15c87d21f044f3c5b6da861cbf1bb0ce1be3a61fa50861f9b5b15d2a913e4"
+}

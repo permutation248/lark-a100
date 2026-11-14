@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 605, in <module>
+    main()
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 594, in main
+    replay(snapshot, manuscript, creating=args.build)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 499, in replay
+    preflight_schema2_headers(snapshot, layout, evidence_hashes, expected_archives)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 282, in preflight_schema2_headers
+    require(result.returncode == 0, "Frozen audit replay failed: " + result.stdout + result.stderr)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 31, in require
+    raise ValueError(message)
+ValueError: Frozen audit replay failed: Traceback (most recent call last):
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 600, in <module>
+    run_frozen_headers(sys.argv[2], sys.argv[3])
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 224, in run_frozen_headers
+    preflight_frozen_release_headers(script)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 161, in preflight_frozen_release_headers
+    preflight_frozen_ptx(script, config)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 129, in preflight_frozen_ptx
+    module.require(report["nvidia_execution"] is report["original_paper_fully_reproduced"] is False
+  File "/dev/shm/lark-paper-headers-_z_3gjez/reproduction/paper_results/ptx_dot_evidence.py", line 46, in require
+    raise ValueError("PTX dot " + message)
+ValueError: PTX dot proof contract/original scope differs
+

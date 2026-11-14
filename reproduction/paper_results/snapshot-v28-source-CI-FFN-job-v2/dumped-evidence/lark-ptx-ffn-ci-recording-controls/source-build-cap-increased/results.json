@@ -1,0 +1,8 @@
+{
+  "name": "source-build-cap-increased",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "6aa5e2b31bfaa87d9459200399e2a48e2a49a2311610f404d9752ca81de17a78"
+}

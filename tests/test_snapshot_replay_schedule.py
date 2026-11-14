@@ -80,6 +80,43 @@ class ReplayScheduleTests(unittest.TestCase):
                 schedule.resolve(results)
             self.assertIsNone(results[1])
 
+    def test_independent_baseline_sources_can_use_both_slots_without_reordering_results(self):
+        entered = [Event() for _ in range(3)]
+        release = Event()
+        mutex = Lock()
+        active = maximum = 0
+
+        def baseline(index):
+            nonlocal active, maximum
+            with mutex:
+                active += 1
+                maximum = max(maximum, active)
+            entered[index].set()
+            try:
+                if index < 2 and not release.wait(5):
+                    raise TimeoutError("independent baseline release missing")
+                return index
+            finally:
+                with mutex:
+                    active -= 1
+
+        try:
+            with ReplaySchedule() as schedule:
+                results = []
+                schedule.baseline(results, baseline, 0, source_key="independent-input-a")
+                schedule.baseline(results, baseline, 1, source_key="independent-input-b")
+                self.assertTrue(entered[0].wait(5))
+                self.assertTrue(entered[1].wait(5))
+                schedule.baseline(results, baseline, 2, source_key="independent-input-c")
+                self.assertFalse(entered[2].wait(0.1))
+                self.assertEqual(results, [None, None, None])
+                release.set()
+                schedule.resolve(results)
+        finally:
+            release.set()
+        self.assertEqual(maximum, 2)
+        self.assertEqual(results, [0, 1, 2])
+
 
 if __name__ == "__main__":
     unittest.main()

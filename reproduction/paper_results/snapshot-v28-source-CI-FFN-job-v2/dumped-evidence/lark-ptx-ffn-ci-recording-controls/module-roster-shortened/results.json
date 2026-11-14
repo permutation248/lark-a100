@@ -1,0 +1,8 @@
+{
+  "name": "module-roster-shortened",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded owned-module roster differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "6238e5ceb0f36b648212e53133cf912b576f156dafd359185c05b46c74485e30"
+}

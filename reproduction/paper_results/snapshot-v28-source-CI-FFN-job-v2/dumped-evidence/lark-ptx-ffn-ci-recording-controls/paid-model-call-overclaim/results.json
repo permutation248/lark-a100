@@ -1,0 +1,8 @@
+{
+  "name": "paid-model-call-overclaim",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recording proof/experiment scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "ff50c9c71d537a7ad87af43675490eeacee9d2e43e031328116d879146f39529"
+}

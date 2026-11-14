@@ -1,0 +1,10 @@
+[
+  "2026-11-14T14:11:44.5816437Z \u001b[36;1mprint(json.dumps({'temporary_directory': selected, 'RAM_filesystem_free_bytes': ram_free,\u001b[0m",
+  "2026-11-14T14:11:44.6123179Z {\"temporary_directory\": \"/dev/shm\", \"RAM_filesystem_free_bytes\": 8357859328, \"memory_available_bytes\": 15472160768, \"complete_payload_required\": true, \"aggregate_seconds\": 300, \"per_replay_seconds\": 120, \"max_independent_replayers\": 2}",
+  "2026-11-14T14:16:44.7785479Z Command exited with non-zero status 124",
+  "2026-11-14T14:16:44.7789502Z \tUser time (seconds): 412.00",
+  "2026-11-14T14:16:44.7789776Z \tSystem time (seconds): 89.47",
+  "2026-11-14T14:16:44.7790514Z \tElapsed (wall clock) time (h:mm:ss or m:ss): 5:00.12",
+  "2026-11-14T14:16:44.7792279Z \tMaximum resident set size (kbytes): 1943804",
+  "2026-11-14T14:16:44.7796689Z \tExit status: 124"
+]

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 605, in <module>
+    main()
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 594, in main
+    replay(snapshot, manuscript, creating=args.build)
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 531, in replay
+    require(
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 31, in require
+    raise ValueError(message)
+ValueError: Frozen audit replay failed: Traceback (most recent call last):
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 603, in <module>
+    run_frozen_auditor(sys.argv[2], sys.argv[3], sys.argv[4:])
+  File "/dev/shm/lark-snapshot-controls-5b0ocyvy/isolated/bin/replay_snapshot.py", line 57, in run_frozen_auditor
+    runpy.run_path(str(script), run_name="__main__")
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/dev/shm/lark-paper-snapshot-u60ib1t7/reproduction/paper_results/audit.py", line 768, in <module>
+    main()
+  File "/dev/shm/lark-paper-snapshot-u60ib1t7/reproduction/paper_results/audit.py", line 682, in main
+    model_checks = check_full_shape_evidence(config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/lark-paper-snapshot-u60ib1t7/reproduction/paper_results/full_shape_evidence.py", line 129, in check_full_shape_evidence
+    require(summary["complete_17_case_cohort"] is raw["complete_17_case_cohort"]
+  File "/dev/shm/lark-paper-snapshot-u60ib1t7/reproduction/paper_results/full_shape_evidence.py", line 38, in require
+    raise ValueError("Full-shape model " + message)
+ValueError: Full-shape model complete non-stub fixed protocol differs
+

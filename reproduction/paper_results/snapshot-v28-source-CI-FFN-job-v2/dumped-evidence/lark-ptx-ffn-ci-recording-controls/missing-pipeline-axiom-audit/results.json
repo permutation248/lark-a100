@@ -1,0 +1,8 @@
+{
+  "name": "missing-pipeline-axiom-audit",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded Main axiom audits differ",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "f3528472be6c3a10219d7dbb23358713cdd33c215ac9aa46cf21bddbb33a7d24"
+}

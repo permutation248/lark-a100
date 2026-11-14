@@ -1,0 +1,8 @@
+{
+  "name": "shortened-down-program",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "1f684c4898fa9e6a2675561070488a820b7c3f321bc271b88c05ef38527282ae"
+}

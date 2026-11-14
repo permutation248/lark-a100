@@ -85,6 +85,20 @@ record, all 97 releasable copies and the original limits. All 28 actual inputs
 were rehashed before and after the run; all four returned readers match that
 exact source. Source-CI and anonymous public-download gates remain separate.
 
+The [second hosted ledger job](snapshot-v28-source-CI-ledger-failure-v2/results.json)
+at `abb2aa0` reached 105 logs before the same 300-second cutoff; three complete
+positive baselines remained unfinished. The
+[FFN source job](snapshot-v28-source-CI-FFN-job-v2/results.json) again passed
+both fresh 8 MiB builds, all 35 controls and all 4,416 payload members.
+The next scheduling revision alternates two complete independent baseline
+snapshots under the existing shared two-replayer limit. Reads of each
+canonical snapshot remain serialized. Immutable archives can be shared, while
+metadata stays independent and every replay verifies its actual bytes again.
+Physical archive hashes and logical read-back hashes now use two bounded
+workers with ordered failure propagation. All 83 snapshot unit tests pass,
+including the prior serialization and byte-integrity guards; the complete
+108-check run and hosted/publication gates remain required for this revision.
+
 ```bash
 python3 reproduction/paper_results/replay_snapshot.py \
   --snapshot reproduction/paper_results/snapshots/20261114-v28 \

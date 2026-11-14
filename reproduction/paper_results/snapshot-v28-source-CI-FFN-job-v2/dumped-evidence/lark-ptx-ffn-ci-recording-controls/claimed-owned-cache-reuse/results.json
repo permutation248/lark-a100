@@ -1,0 +1,8 @@
+{
+  "name": "claimed-owned-cache-reuse",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "54abf301c9b70bec502f853980e54172c44137625eede3b79e44ef16fbdd241f"
+}

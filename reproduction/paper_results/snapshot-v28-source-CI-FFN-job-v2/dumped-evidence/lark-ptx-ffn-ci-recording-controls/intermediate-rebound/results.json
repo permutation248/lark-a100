@@ -1,0 +1,8 @@
+{
+  "name": "intermediate-rebound",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "c8da42f0888bf539bbf35301ca0f73634d7c9b8b709808d0ca1adf4e7693f7fd"
+}

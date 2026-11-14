@@ -1,0 +1,8 @@
+{
+  "name": "coherently-rehashed-captured-Python",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Current trusted SDK/library differs from captured source",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "022de487fffd7d17635106c1c291c6aa8c483b452de68120982c66d8644b3836"
+}

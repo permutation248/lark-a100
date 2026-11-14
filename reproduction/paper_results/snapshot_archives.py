@@ -5,6 +5,7 @@ are represented by contiguous chunks of at most the existing 10,000,000-byte
 tar-entry limit. This adds no model, GPU, Lean or captured-code execution.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import io
@@ -18,6 +19,7 @@ MAX_TAR_BYTES = 85_000_000
 MAX_ARCHIVE_BYTES = 90_000_000
 # Decode larger blocks without changing any physical/member/logical limit.
 STREAM_BUFFER_BYTES = 1024 * 1024
+READBACK_BATCH_BYTES = 16 * 1024 * 1024
 
 
 def require(condition, message):
@@ -217,7 +219,8 @@ def _unpack_part_files(snapshot, layout, root, *, expected_hashes=None,
                 and set(expected_archive_hashes) == {row["path"] for row in layout["archives"]}
                 and all(sha(value) for value in expected_archive_hashes.values()),
                 "Outer archive manifest differs")
-    for description in layout["archives"]:
+
+    def verify_archive(description):
         source = snapshot / description["path"]
         require(not source.is_symlink() and source.is_file()
                 and source.stat().st_size == description["bytes"], "Archive bytes differ")
@@ -226,6 +229,11 @@ def _unpack_part_files(snapshot, layout, root, *, expected_hashes=None,
         if expected_archive_hashes is not None:
             require(actual == expected_archive_hashes[description["path"]],
                     "Snapshot bytes differ: " + description["path"])
+
+    # Independent immutable inputs can be read concurrently. Each invocation
+    # still computes every actual digest; ordered results retain error order.
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        list(workers.map(verify_archive, layout["archives"]))
     selected = set(layout["logical_files"]) if selected_files is None else selected_files
     offsets, started, fragments = {}, set(), {}
     for description in layout["archives"]:
@@ -263,16 +271,30 @@ def _unpack_part_files(snapshot, layout, root, *, expected_hashes=None,
                     break
         require(count == last_needed, "Missing archive fragments")
     require(started == selected, "Missing evidence files")
+    batches, batch, batch_bytes = [], [], 0
     for name, row in layout["logical_files"].items():
         if name not in selected:
             continue
-        target = root / safe_path(name)
-        # Read back the materialized bytes once. Every fragment binding and
-        # the complete logical binding are checked before any frozen code runs.
-        require(offsets[name] == row["bytes"] and not target.is_symlink() and target.is_file()
-                and target.stat().st_size == row["bytes"],
-                "Reassembled logical evidence differs")
-        verify_materialized_file(target, row, fragments[name])
+        if batch and batch_bytes + row["bytes"] > READBACK_BATCH_BYTES:
+            batches.append(batch)
+            batch, batch_bytes = [], 0
+        batch.append((name, row))
+        batch_bytes += row["bytes"]
+    if batch:
+        batches.append(batch)
+
+    def verify_readback(items):
+        for name, row in items:
+            target = root / safe_path(name)
+            # Every fragment and complete logical binding is freshly checked
+            # against actual read-back bytes before any frozen code runs.
+            require(offsets[name] == row["bytes"] and not target.is_symlink() and target.is_file()
+                    and target.stat().st_size == row["bytes"],
+                    "Reassembled logical evidence differs")
+            verify_materialized_file(target, row, fragments[name])
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        list(workers.map(verify_readback, batches))
     actual_files = set()
     for path in root.rglob("*"):
         require(not path.is_symlink(), "Snapshot symlink")

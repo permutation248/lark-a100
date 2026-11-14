@@ -1,0 +1,8 @@
+{
+  "name": "coherently-rehashed-forbidden-axiom-log",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-pointwise-certificate",
+  "detail": "Lean error or unproved axiom",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "2610b368bc6c9db9af9daafe378506c387b236a3d49cb66b86efde5e80e21a4d"
+}

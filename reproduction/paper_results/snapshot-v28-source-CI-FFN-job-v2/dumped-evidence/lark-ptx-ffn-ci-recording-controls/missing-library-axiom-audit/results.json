@@ -1,0 +1,8 @@
+{
+  "name": "missing-library-axiom-audit",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded library/Main kernel checks differ",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "dc603509c7e3fc3bfdbc61f6f9cc468ff791e5bb60e765734a91142b75b130ac"
+}

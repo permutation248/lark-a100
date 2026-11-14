@@ -1,0 +1,8 @@
+{
+  "name": "coherently-rehashed-captured-Lean",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Current trusted SDK/library differs from captured source",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "70b4eb988e03c9e22195c94777024b2e51e1cf4e5fe54fd5e0c8b85713faea09"
+}

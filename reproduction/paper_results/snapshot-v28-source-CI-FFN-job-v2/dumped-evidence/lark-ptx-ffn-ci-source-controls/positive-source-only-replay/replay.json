@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "fresh-source-only-PTX-FFN-pipeline-proof-replay-passed",
+  "recording_manifest_sha256": "53891ddf5cdb9ba8c8ace4f012b892ed4ff428fd3f323de289820d911ceae354",
+  "fresh_export_manifest_sha256": "3deaa8c9351d029bc3a4d6f52c5e0bec9bd18877a7ddf21b2c35b2f0c7a127cb",
+  "main_sha256": "49a34ed7505f4ff5dac2b8eb6f2544dc7235411a010a2c02994c44adfcfde195",
+  "main_regenerated_identically": true,
+  "owned_modules_freshly_compiled": 14,
+  "old_owned_olean_cache_used": false,
+  "fresh_export_axiom_audits": {
+    "LarkPtxFfnCertificate.original_reference": [],
+    "LarkPtxFfnCertificate.exact_up": [],
+    "LarkPtxFfnCertificate.exact_down": [],
+    "LarkPtxFfnCertificate.complete_pipeline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "positive_rechecks": 1,
+  "source_bound_proofs_added": 0,
+  "model_calls": 0,
+  "gpu_trials": 0,
+  "nvidia_execution": false,
+  "new_registered_source_certificates": 0,
+  "original_paper_fully_reproduced": false,
+  "scope": "Installed matched trusted SDK regenerates identical Main from both PTX programs, the full independent reference and unchanged contracts. All fourteen owned modules compile from current installed source before checking Main and standard axioms. Captured Python/Lean/oleans are data, never executed or loaded. One existing full pipeline development proof is rechecked; no new kernel/model/hardware result."
+}

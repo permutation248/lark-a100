@@ -1,0 +1,8 @@
+{
+  "name": "recursion-cap-increased",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "509cd7bc737d3d86ea0ec54b5440010098b63339b19b249b3e6134c041a5f42c"
+}

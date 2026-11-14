@@ -1,0 +1,24 @@
+{
+  "status": "original-terminal-ledger-job-captured",
+  "source_commit": "abb2aa0b25c7579f6d9aa25b3037a1dcc8cb3701",
+  "run_id": 43603290202,
+  "job_id": 132472446288,
+  "job_conclusion": "failure",
+  "actual_control_logs": 105,
+  "all108_log_names_match_recorded_MI350_pass": false,
+  "actual_timed_process_exit_statuses": [
+    124
+  ],
+  "actual_source_final_assertions_require10positive98negative108total97copies": true,
+  "assertion_error_present_in_raw_log": false,
+  "ledger_job_passed": false,
+  "whole_workflow_success_claim": false,
+  "limits_unchanged": {
+    "aggregate_seconds": 300,
+    "per_replay_seconds": 120,
+    "max_independent_replayers": 2
+  },
+  "fresh_Lean_GPU_model_trials": 0,
+  "CI_reruns": 0,
+  "original_paper_fully_reproduced": false
+}

@@ -1,0 +1,8 @@
+{
+  "name": "coherently-rehashed-down-contract",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "matrix",
+  "detail": "fuel must be [4*K+6,1,1,1]",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "aeedddbcfca92125598406d528d5173ab24148ae469c1826c712fad4f2c34bbd"
+}

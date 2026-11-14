@@ -1,0 +1,8 @@
+{
+  "name": "heartbeat-cap-increased",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "17742aedf43d6fc4863e26eddc177f9182b57f2753773c787dfa8289fe1403e6"
+}

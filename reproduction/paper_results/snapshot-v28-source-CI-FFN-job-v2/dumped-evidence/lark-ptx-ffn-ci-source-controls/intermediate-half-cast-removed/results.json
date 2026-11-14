@@ -1,0 +1,34 @@
+{
+  "control": "intermediate-half-cast-removed",
+  "expected_gate": "original_reference",
+  "expected_lines": [
+    9,
+    9
+  ],
+  "reader_accepted": false,
+  "preflight_bypassed": true,
+  "Lean": {
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 1.8616130010000234,
+    "log_sha256": "0a99c2dc52626a391ed506cef4332d01c1744c5a88370eba5e05a02b2da2b8f5",
+    "command": [
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.19.0/bin/lean",
+      "Main.lean"
+    ],
+    "timeout_seconds": 180
+  },
+  "expected_rejection_verified": true,
+  "rejected_at_expected_gate": true,
+  "resource_failure": false,
+  "source_sha256": "b47be7e5540538e0e93fedf83d9379965291f896129d3e1e074fa085b9e67c83",
+  "input_bindings": {
+    "up/kernel.ptx": "299d828a47a8387a62a3da1dc1de6fa2d053fd2dffefaf150cc40ffdfd6de0e0",
+    "down/kernel.ptx": "8a2098b08ca67dd40f62e5ddf5e83d445c6dcdbb9a68875e55051f761c6b5413",
+    "reference.py": "00c8a9cdf04ba58b14dcfa61ea655bc527713a226cddabe304bd982cc1210879",
+    "up/contract.json": "2e0816934d773d6263c15097af56792b350392b70b3f890c3acf9a774e88b416",
+    "down/contract.json": "cb6bb588c4ccd398973655cab68687aedf698ba4a1e1e42db3a7b17f4f8c66f9"
+  },
+  "all_shapes_dtypes_geometry_and_CUDA_fuel_unchanged": true,
+  "general_kernel_falsity_claim": false
+}

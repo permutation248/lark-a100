@@ -1,0 +1,8 @@
+{
+  "name": "per-process-cap-increased",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "24c313a7dcafca35c7cb41c7c970751725382135c5ff2e22418465f9cd85857a"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "half-up-launch",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "68b9617e2dc6e6cf0af5b85df7f916100bc8dfb330391db1d2f7acc7f5ad2790"
+}

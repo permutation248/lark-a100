@@ -1,0 +1,8 @@
+{
+  "name": "legacy-certificate-overclaim",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recording proof/experiment scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "aee4c80847dcfd9d3417c0debf38db3d24c52fd3c2d835011dbcb0c879f38da2"
+}

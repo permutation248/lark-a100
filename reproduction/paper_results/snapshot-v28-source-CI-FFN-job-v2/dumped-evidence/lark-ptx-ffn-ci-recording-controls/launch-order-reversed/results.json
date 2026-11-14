@@ -1,0 +1,8 @@
+{
+  "name": "launch-order-reversed",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "5b02d883159a3165291ef85be55ddbb047182cf571f8a126037ad7813602d333"
+}

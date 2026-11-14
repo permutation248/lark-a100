@@ -1,0 +1,8 @@
+{
+  "name": "stack-cap-increased",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Resource/import/source/toolchain scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "7f1d62e0e4c58d49948eecf9f4ea752e5a3f3e4720a9082accaa8c451e3bc1c2"
+}

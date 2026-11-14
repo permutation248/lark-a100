@@ -1,0 +1,8 @@
+{
+  "name": "paper-reproduction-overclaim",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recording proof/experiment scope differs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "74b0ff630c9c53c1ec40d9cad7556b8fd8625334d089fdf531f620860d046d99"
+}

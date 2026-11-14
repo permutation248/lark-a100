@@ -1,0 +1,8 @@
+{
+  "name": "down-CUDA-fuel-shortened",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "2a0fa086ab7bb8b6abc5506ab7bf9eae16ca02f6fed0bb7ef5347c31a51f266e"
+}

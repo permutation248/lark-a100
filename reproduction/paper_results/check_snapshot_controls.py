@@ -31,15 +31,16 @@ class ReplaySchedule:
     """Overlap independent baseline reads with later controls, with two slots.
 
     Each post-group baseline is submitted only after that group's controls have
-    completed and been checked. The baseline snapshot is read-only. A single
-    baseline worker also prevents concurrent readers of that same snapshot.
+    completed and been checked. Baseline snapshots are read-only. Readers of
+    the same snapshot remain serialized; independent snapshots may overlap.
     Every subprocess, including the main thread's controls, uses the same two
     slots. Resolving in result order preserves the complete original roster.
     """
 
     def __init__(self):
         self.slots = BoundedSemaphore(2)
-        self.baselines = ThreadPoolExecutor(max_workers=1)
+        self.baselines = ThreadPoolExecutor(max_workers=2)
+        self.baseline_sources = {}
         self.pending = []
 
     def __enter__(self):
@@ -52,10 +53,16 @@ class ReplaySchedule:
         with self.slots:
             return function(*args)
 
-    def baseline(self, results, function, *args):
+    def baseline(self, results, function, *args, source_key=None):
         index = len(results)
         results.append(None)
-        self.pending.append((index, self.baselines.submit(self.execute, function, *args)))
+        source_slot = self.baseline_sources.setdefault(source_key, BoundedSemaphore(1))
+
+        def execute_source():
+            with source_slot:
+                return self.execute(function, *args)
+
+        self.pending.append((index, self.baselines.submit(execute_source)))
 
     def resolve(self, results):
         for index, future in self.pending:
@@ -597,9 +604,9 @@ def main():
         def execute(name, data, source=manuscript):
             return schedule.execute(execute_in_slot, name, data, source)
 
-        def positive_baseline(name):
+        def positive_baseline(name, data):
             # Called inside the scheduler's slot, so do not acquire it twice.
-            code, log = execute_in_slot(name, isolated, manuscript)
+            code, log = execute_in_slot(name, data, manuscript)
             if code or "frozen-snapshot-replayed" not in log:
                 raise RuntimeError("Post-control standalone replay failed: " + name + "\n" + log)
             return {"name": name, "accepted": True, "git_on_path": False}
@@ -608,6 +615,19 @@ def main():
         if code or "frozen-snapshot-replayed" not in log:
             raise RuntimeError("Standalone replay failed: " + log)
         results.append({"name": "outside-checkout-no-git", "accepted": True, "git_on_path": False})
+        baselines = [isolated]
+        if "ptx_ffn_proof" in read(snapshot / "targets.json"):
+            independent = root / "second-independent-baseline"
+            copies.copy(independent, immutable_archives_from=isolated)
+            baselines.append(independent)
+        next_baseline = 0
+
+        def schedule_positive(name):
+            nonlocal next_baseline
+            data = baselines[next_baseline % len(baselines)]
+            next_baseline += 1
+            schedule.baseline(results, positive_baseline, name, data, source_key=data.resolve())
+
         names = ["global-completion-claim", "original-production-claim"]
         has_production_cases = "production_cases" in read(snapshot / "targets.json")
         awq_case = next((row for row in read(snapshot / "targets.json").get("production_cases", [])
@@ -761,7 +781,7 @@ def main():
                                 "gate": "frozen numerical report and receipt consistency"}
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(numerical_control, cases))
-            schedule.baseline(results, positive_baseline, "positive-after-numerical-controls")
+            schedule_positive("positive-after-numerical-controls")
         if "full_shape_models" in read(snapshot / "targets.json"):
             def model_control(item):
                 control_name, expected_gate = item
@@ -783,7 +803,7 @@ def main():
             # Per-replay limits remain 120 seconds; the public aggregate remains 300.
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(model_control, MODEL_CONTROLS))
-            schedule.baseline(results, positive_baseline, "positive-after-model-controls")
+            schedule_positive("positive-after-model-controls")
         if "ptx_pointwise_proof" in read(snapshot / "targets.json"):
             def ptx_control(item):
                 control_name, expected_gate = item
@@ -802,7 +822,7 @@ def main():
                         "gate": "frozen exact-source PTX proof/replay scope and actual source CI"}
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(ptx_control, PTX_CONTROLS))
-            schedule.baseline(results, positive_baseline, "positive-after-ptx-controls")
+            schedule_positive("positive-after-ptx-controls")
         if "ptx_dot_proof" in read(snapshot / "targets.json"):
             def gemv_control(item):
                 control_name, expected_gate = item
@@ -821,7 +841,7 @@ def main():
                         "gate": "frozen complete-source GEMV proof/replay scope and actual source CI"}
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(gemv_control, GEMV_CONTROLS))
-            schedule.baseline(results, positive_baseline, "positive-after-gemv-controls")
+            schedule_positive("positive-after-gemv-controls")
         if "ptx_matrix_proof" in read(snapshot / "targets.json"):
             def gemm_control(item):
                 control_name, expected_gate = item
@@ -840,7 +860,7 @@ def main():
                         "gate": "frozen complete-source GEMM proof/replay scope and actual source CI"}
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(gemm_control, GEMM_CONTROLS))
-            schedule.baseline(results, positive_baseline, "positive-after-gemm-controls")
+            schedule_positive("positive-after-gemm-controls")
         for kind, key, controls, mutate in (
             ("bmm", "ptx_batched_proof", BMM_CONTROLS, mutate_bmm_evidence),
             ("linear", "ptx_linear_proof", LINEAR_CONTROLS, mutate_linear_evidence),
@@ -867,7 +887,7 @@ def main():
 
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(extended_control, controls))
-            schedule.baseline(results, positive_baseline, "positive-after-" + kind + "-controls")
+            schedule_positive("positive-after-" + kind + "-controls")
         if "ptx_ffn_proof" in read(snapshot / "targets.json"):
             def ffn_control(item):
                 control_name, expected_gate = item
@@ -887,7 +907,7 @@ def main():
 
             with ThreadPoolExecutor(max_workers=2) as pool:
                 results.extend(pool.map(ffn_control, FFN_CONTROLS))
-            schedule.baseline(results, positive_baseline, "positive-after-ffn-controls")
+            schedule_positive("positive-after-ffn-controls")
         altered = root / "traversal"
         copies.copy(altered, rewrite_archive=True)
         entries = packed_controls.entries.copy()

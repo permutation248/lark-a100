@@ -1,0 +1,261 @@
+{
+  "status": "all31-coherently-rehashed-FFN-controls-rejected",
+  "checks": [
+    {
+      "name": "boolean-schema",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "a6814913396c394b4deabd604b8c47a06c6ea6442eaf7398180ef95a582e4fce"
+    },
+    {
+      "name": "boolean-development-count",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "911faa432b8e76f818f13c2cd14d2ac9ec11fda027cd77e38f9c2d95fa049414"
+    },
+    {
+      "name": "floating-module-count",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "98c15c87d21f044f3c5b6da861cbf1bb0ce1be3a61fa50861f9b5b15d2a913e4"
+    },
+    {
+      "name": "NVIDIA-execution-overclaim",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "c7001f84a45cee4e94a89916214af86fda627ddd04fb147194d3edb7a2fd39e7"
+    },
+    {
+      "name": "paper-reproduction-overclaim",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "74b0ff630c9c53c1ec40d9cad7556b8fd8625334d089fdf531f620860d046d99"
+    },
+    {
+      "name": "legacy-certificate-overclaim",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "aee4c80847dcfd9d3417c0debf38db3d24c52fd3c2d835011dbcb0c879f38da2"
+    },
+    {
+      "name": "paid-model-call-overclaim",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recording proof/experiment scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "ff50c9c71d537a7ad87af43675490eeacee9d2e43e031328116d879146f39529"
+    },
+    {
+      "name": "heartbeat-cap-increased",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "17742aedf43d6fc4863e26eddc177f9182b57f2753773c787dfa8289fe1403e6"
+    },
+    {
+      "name": "recursion-cap-increased",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "509cd7bc737d3d86ea0ec54b5440010098b63339b19b249b3e6134c041a5f42c"
+    },
+    {
+      "name": "per-process-cap-increased",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "24c313a7dcafca35c7cb41c7c970751725382135c5ff2e22418465f9cd85857a"
+    },
+    {
+      "name": "source-build-cap-increased",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "6aa5e2b31bfaa87d9459200399e2a48e2a49a2311610f404d9752ca81de17a78"
+    },
+    {
+      "name": "stack-cap-increased",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "7f1d62e0e4c58d49948eecf9f4ea752e5a3f3e4720a9082accaa8c451e3bc1c2"
+    },
+    {
+      "name": "down-CUDA-fuel-shortened",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "2a0fa086ab7bb8b6abc5506ab7bf9eae16ca02f6fed0bb7ef5347c31a51f266e"
+    },
+    {
+      "name": "boolean-up-CUDA-fuel",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "4777c5d65b4d30c64bd54f0f99307d8beb29bc559b759685c5c7b5f355f82db9"
+    },
+    {
+      "name": "boolean-down-block-size",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "21a2633a3f1187e0b6fdf3fda118d6718bd50ee7f4107e2f9f2d20c539ec0100"
+    },
+    {
+      "name": "half-up-launch",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "68b9617e2dc6e6cf0af5b85df7f916100bc8dfb330391db1d2f7acc7f5ad2790"
+    },
+    {
+      "name": "shortened-down-program",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "1f684c4898fa9e6a2675561070488a820b7c3f321bc271b88c05ef38527282ae"
+    },
+    {
+      "name": "launch-order-reversed",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "5b02d883159a3165291ef85be55ddbb047182cf571f8a126037ad7813602d333"
+    },
+    {
+      "name": "intermediate-rebound",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "c8da42f0888bf539bbf35301ca0f73634d7c9b8b709808d0ca1adf4e7693f7fd"
+    },
+    {
+      "name": "intermediate-dtype-changed",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "734a9b1847d14d97a5c02e634b9e0a14e075d1fdfccb74ca28aa0b11ed20f3bf"
+    },
+    {
+      "name": "claimed-owned-cache-reuse",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Resource/import/source/toolchain scope differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "54abf301c9b70bec502f853980e54172c44137625eede3b79e44ef16fbdd241f"
+    },
+    {
+      "name": "module-roster-shortened",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded owned-module roster differs",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "6238e5ceb0f36b648212e53133cf912b576f156dafd359185c05b46c74485e30"
+    },
+    {
+      "name": "missing-pipeline-axiom-audit",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded Main axiom audits differ",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "f3528472be6c3a10219d7dbb23358713cdd33c215ac9aa46cf21bddbb33a7d24"
+    },
+    {
+      "name": "missing-library-axiom-audit",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Recorded library/Main kernel checks differ",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "dc603509c7e3fc3bfdbc61f6f9cc468ff791e5bb60e765734a91142b75b130ac"
+    },
+    {
+      "name": "coherently-rehashed-reference-AST",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Main/translations/reference do not regenerate from actual input bytes",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "4e0d6c2bc5ed7099a8cd23a66d0a20c854a536c35bf8fd1ca51a2cf070bf2a08"
+    },
+    {
+      "name": "coherently-rehashed-translation",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Main/translations/reference do not regenerate from actual input bytes",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "aecb59aa3a53609965a3347c1d475d7fa26bf40937f3f02b25ffc52e38d23ebe"
+    },
+    {
+      "name": "coherently-rehashed-Main",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Main/translations/reference do not regenerate from actual input bytes",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "cb33a83db3412627be99c13f0c77f2a7104e37ca4357319d47c3fbaf3828b257"
+    },
+    {
+      "name": "coherently-rehashed-captured-Python",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Current trusted SDK/library differs from captured source",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "022de487fffd7d17635106c1c291c6aa8c483b452de68120982c66d8644b3836"
+    },
+    {
+      "name": "coherently-rehashed-captured-Lean",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-ffn-certificate",
+      "detail": "Current trusted SDK/library differs from captured source",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "70b4eb988e03c9e22195c94777024b2e51e1cf4e5fe54fd5e0c8b85713faea09"
+    },
+    {
+      "name": "coherently-rehashed-forbidden-axiom-log",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "ptx-pointwise-certificate",
+      "detail": "Lean error or unproved axiom",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "2610b368bc6c9db9af9daafe378506c387b236a3d49cb66b86efde5e80e21a4d"
+    },
+    {
+      "name": "coherently-rehashed-down-contract",
+      "status": "rejected-before-fresh-Lean-work",
+      "code": "matrix",
+      "detail": "fuel must be [4*K+6,1,1,1]",
+      "output_created": false,
+      "complete_false_recording_manifest_sha256": "aeedddbcfca92125598406d528d5173ab24148ae469c1826c712fad4f2c34bbd"
+    }
+  ],
+  "negative_controls": 31,
+  "fresh_Lean_checks": 0,
+  "all_false_payloads_retained": true,
+  "GPU_trials": 0,
+  "model_calls": 0,
+  "source_bound_proofs_added": 0,
+  "new_registered_source_certificates": 0,
+  "original_paper_fully_reproduced": false
+}

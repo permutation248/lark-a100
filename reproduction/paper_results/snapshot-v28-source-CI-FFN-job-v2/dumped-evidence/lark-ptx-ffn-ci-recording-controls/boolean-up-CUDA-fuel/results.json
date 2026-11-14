@@ -1,0 +1,8 @@
+{
+  "name": "boolean-up-CUDA-fuel",
+  "status": "rejected-before-fresh-Lean-work",
+  "code": "ptx-ffn-certificate",
+  "detail": "Recorded task/program/host-pipeline scope differs from actual inputs",
+  "output_created": false,
+  "complete_false_recording_manifest_sha256": "4777c5d65b4d30c64bd54f0f99307d8beb29bc559b759685c5c7b5f355f82db9"
+}
