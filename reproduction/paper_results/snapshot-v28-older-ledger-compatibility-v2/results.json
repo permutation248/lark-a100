@@ -1,0 +1,27 @@
+{
+  "status": "two-original-older-positive-replays-and-returned-receipts-independently-verified",
+  "source_checkpoint": "2263db951fefbc76845ec85c6239cddecb16802e",
+  "checks": [
+    {
+      "snapshot": "v26",
+      "snapshot_manifest_sha256": "251d9b381282f54cc721587bc88d78e0f344a44eaeaf03f112fb6f6556baf6ed",
+      "exit_code": 0,
+      "seconds": 4.218665414955467,
+      "manifest_unchanged": true
+    },
+    {
+      "snapshot": "v27",
+      "snapshot_manifest_sha256": "aa23c786cf8a7c2ca059c76beddcb86dc148dc03e3d70096e0bd2f930044fea0",
+      "exit_code": 0,
+      "seconds": 8.426160742994398,
+      "manifest_unchanged": true
+    }
+  ],
+  "captured_files": 8,
+  "driver_sha256": "a34a99d62169724d99e331aea33681c8e8dfa44db23d95d2d7773fcf434cc13c",
+  "per_replay_seconds": 120,
+  "max_independent_replayers": 2,
+  "separate_full_older_control_suites_claim": false,
+  "replay_reruns": 0,
+  "original_paper_fully_reproduced": false
+}

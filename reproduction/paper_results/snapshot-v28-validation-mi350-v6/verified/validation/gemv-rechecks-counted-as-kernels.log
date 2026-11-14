@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 605, in <module>
+    main()
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 594, in main
+    replay(snapshot, manuscript, creating=args.build)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 499, in replay
+    preflight_schema2_headers(snapshot, layout, evidence_hashes, expected_archives)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 282, in preflight_schema2_headers
+    require(result.returncode == 0, "Frozen audit replay failed: " + result.stdout + result.stderr)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 31, in require
+    raise ValueError(message)
+ValueError: Frozen audit replay failed: Traceback (most recent call last):
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 600, in <module>
+    run_frozen_headers(sys.argv[2], sys.argv[3])
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 224, in run_frozen_headers
+    preflight_frozen_release_headers(script)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 161, in preflight_frozen_release_headers
+    preflight_frozen_ptx(script, config)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 121, in preflight_frozen_ptx
+    module.counters(report, {"independent_source_bound_development_proofs": 1},
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-paper-headers-m0we4bs0/reproduction/paper_results/ptx_dot_evidence.py", line 59, in counters
+    require(all(type(record.get(k)) is int and record[k] == v for k, v in expected.items()), message)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-paper-headers-m0we4bs0/reproduction/paper_results/ptx_dot_evidence.py", line 46, in require
+    raise ValueError("PTX dot " + message)
+ValueError: PTX dot kernel/recheck/execution counters differ
+

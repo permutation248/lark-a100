@@ -1,0 +1,30 @@
+{
+  "status": "both-unchanged-older-ledgers-replayed-with-new-reader",
+  "checks": [
+    {
+      "snapshot": "v26",
+      "snapshot_manifest_sha256": "251d9b381282f54cc721587bc88d78e0f344a44eaeaf03f112fb6f6556baf6ed",
+      "exit_code": 0,
+      "seconds": 4.218665414955467,
+      "manifest_unchanged": true
+    },
+    {
+      "snapshot": "v27",
+      "snapshot_manifest_sha256": "aa23c786cf8a7c2ca059c76beddcb86dc148dc03e3d70096e0bd2f930044fea0",
+      "exit_code": 0,
+      "seconds": 8.426160742994398,
+      "manifest_unchanged": true
+    }
+  ],
+  "source_checkpoint": "2263db951fefbc76845ec85c6239cddecb16802e",
+  "reader_sha256": "c72df4c4a997309f3f82b98145b56c4582279fe2e312a424037c345ba321162d",
+  "storage_sha256": "63943aab8a457c05b47b518973bb5074b8fc905222b9282b03acd26a1f308976",
+  "per_replay_seconds": 120,
+  "max_independent_replayers": 2,
+  "reader_success_cache_used": false,
+  "scope": "Two complete positive compatibility replays, with fresh physical/logical byte checks and unchanged frozen auditors. This does not claim separate full older control suites or new paper results.",
+  "fresh_Lean_checks": 0,
+  "GPU_trials": 0,
+  "model_calls": 0,
+  "original_paper_fully_reproduced": false
+}

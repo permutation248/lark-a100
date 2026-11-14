@@ -1,0 +1,19 @@
+{
+  "status": "original-complete-v28-control-parent-launched-once",
+  "pid": 2541589,
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "/tmp/lark-paper-v28-controls-mi350-v6-20261114/observer.py"
+  ],
+  "at_utc": "2026-11-14T14:28:13.027437+00:00",
+  "source_checkpoint": "2263db951fefbc76845ec85c6239cddecb16802e",
+  "snapshot_manifest_sha256": "dac6e1ca8b25d1f112ddfbf48fe8b307e94f669476ab5e9d04d2c8bc9f2c6dc5",
+  "transport_manifest_sha256": "cd06e2b53ed8589bb7f2fc06d933de00dd933b16c6fe99be921f9bc73e2516e8",
+  "all28_actual_input_files_independently_rehashed": true,
+  "experiment_restarts": 0,
+  "model_calls": 0,
+  "GPU_trials": 0,
+  "fresh_Lean_checks": 0,
+  "original_paper_fully_reproduced": false
+}

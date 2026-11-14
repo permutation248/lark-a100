@@ -97,7 +97,15 @@ metadata stays independent and every replay verifies its actual bytes again.
 Physical archive hashes and logical read-back hashes now use two bounded
 workers with ordered failure propagation. All 83 snapshot unit tests pass,
 including the prior serialization and byte-integrity guards; the complete
-108-check run and hosted/publication gates remain required for this revision.
+[sixth MI350 validation](snapshot-v28-validation-mi350-v6/source-and-record-comparison.json)
+at `2263db9` passes all 108 checks in 193.72 seconds, with every check record
+unchanged. All 28 inputs were rehashed before and after the run, and all four
+returned readers match that exact Git source. The hosted source-CI and
+anonymous-download gates remain required for this revision.
+The [new-reader compatibility check](snapshot-v28-older-ledger-compatibility-v2/results.json)
+also freshly replays the unchanged v26 and v27 snapshots in 4.22 and 8.43
+seconds. Those are two positive compatibility checks, with the older frozen
+manifests unchanged; they do not claim separate full older control suites.
 
 ```bash
 python3 reproduction/paper_results/replay_snapshot.py \

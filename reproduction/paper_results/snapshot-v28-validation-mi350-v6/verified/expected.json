@@ -1,0 +1,13 @@
+{
+  "source_checkpoint": "2263db951fefbc76845ec85c6239cddecb16802e",
+  "snapshot_manifest_sha256": "dac6e1ca8b25d1f112ddfbf48fe8b307e94f669476ab5e9d04d2c8bc9f2c6dc5",
+  "previous_v27_snapshot_manifest_sha256": "aa23c786cf8a7c2ca059c76beddcb86dc148dc03e3d70096e0bd2f930044fea0",
+  "expected_positive_replays": 10,
+  "expected_negative_controls": 98,
+  "all_previous_98_checks_required_in_order": true,
+  "limits": {
+    "per_replay_seconds": 120,
+    "aggregate_seconds": 300,
+    "max_independent_replayers": 2
+  }
+}

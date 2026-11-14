@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 605, in <module>
+    main()
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 594, in main
+    replay(snapshot, manuscript, creating=args.build)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/replay_snapshot.py", line 501, in replay
+    archive_storage().unpack_parts(snapshot, layout, root, expected_hashes=evidence_hashes,
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/snapshot_archives.py", line 192, in unpack_parts
+    return _unpack_part_files(snapshot, layout, root, expected_hashes=expected_hashes,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/snapshot_archives.py", line 214, in _unpack_part_files
+    validate_layout(layout, expected_hashes)
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/snapshot_archives.py", line 66, in validate_layout
+    path = safe_path(name)
+           ^^^^^^^^^^^^^^^
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/snapshot_archives.py", line 45, in safe_path
+    require(bool(path.parts) and not path.is_absolute() and ".." not in path.parts
+  File "/tmp/lark-paper-v28-controls-mi350-v6-20261114/temporary/lark-snapshot-controls-moua1kzt/isolated/bin/snapshot_archives.py", line 27, in require
+    raise ValueError(message)
+ValueError: Unsafe evidence path

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "complete-control-suite-passed",
+  "exit_code": 0,
+  "timed_out": false,
+  "seconds": 193.72252766694874,
+  "host": "mi350",
+  "CPU_only": true,
+  "Python": "3.12.3",
+  "limits": {
+    "aggregate_seconds": 300,
+    "per_replay_seconds": 120,
+    "max_independent_replayers": 2
+  },
+  "source_checkpoint": "2263db951fefbc76845ec85c6239cddecb16802e",
+  "source_snapshot_manifest_sha256": "dac6e1ca8b25d1f112ddfbf48fe8b307e94f669476ab5e9d04d2c8bc9f2c6dc5",
+  "transport_manifest_sha256": "cd06e2b53ed8589bb7f2fc06d933de00dd933b16c6fe99be921f9bc73e2516e8",
+  "observer_sha256": "66921a7e0e52ceeb76636de1a3d3a5f8c7c39e88cfc37348e8c55c5f8ac63c67",
+  "completed_logs": 108,
+  "input_source_sha256": {
+    "check_snapshot_controls.py": "3aabec888089d9ed7fd23dfe6081d42e58f7beb33f62e2f253f64c970a0af8cd",
+    "replay_snapshot.py": "c72df4c4a997309f3f82b98145b56c4582279fe2e312a424037c345ba321162d",
+    "snapshot_archives.py": "63943aab8a457c05b47b518973bb5074b8fc905222b9282b03acd26a1f308976",
+    "snapshot_control_archives.py": "1e7c9b6cefaf9aceaeb5c8e0565a4b72e199b41c12295d36c9b2d348d85b4cd8"
+  },
+  "model_calls": 0,
+  "Lean_checks": 0,
+  "GPU_trials": 0,
+  "original_paper_fully_reproduced": false,
+  "source_CI_or_publication_claim": false,
+  "positive_replays": 10,
+  "negative_controls": 98,
+  "all_108_checks_completed": true,
+  "all98_earlier_check_records_identical": true,
+  "all_control_payloads_complete_during_replay": true
+}
