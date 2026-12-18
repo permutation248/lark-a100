@@ -1,0 +1,4 @@
+(ops.add (ops.add (ops.literal (0) 1) (ops.mul (input 0 0) (input 1 0))) (ops.mul (input 0 1) (input 1 2)))
+(ops.add (ops.add (ops.literal (0) 1) (ops.mul (input 0 0) (input 1 1))) (ops.mul (input 0 1) (input 1 3)))
+(ops.add (ops.add (ops.literal (0) 1) (ops.mul (input 0 2) (input 1 0))) (ops.mul (input 0 3) (input 1 2)))
+(ops.add (ops.add (ops.literal (0) 1) (ops.mul (input 0 2) (input 1 1))) (ops.mul (input 0 3) (input 1 3)))

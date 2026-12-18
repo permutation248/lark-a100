@@ -1,0 +1,1 @@
+{"command": "python3 scratch/gpu.py reverse scratch/runs/20261218T044539Z-xqsqd8we/reverse/gpu", "cwd": ".", "log": "gpu.log", "exit_code": 0}

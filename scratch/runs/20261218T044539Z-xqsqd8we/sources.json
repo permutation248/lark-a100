@@ -1,0 +1,11 @@
+{
+  "examples/vector_add/kernel.cu": "196912135ccf005bf04993caaa21a359078c3bb556ec84a08e6969f27b6e507a",
+  "examples/vector_add/reference.py": "e47c8e04ab2e9e27812184f12faaf206b357e6470d7aa5f7e7dc39bfa7eda93a",
+  "examples/vector_add/task.json": "a3f39e1764694f4c7b2a374ac66f1ccc0e23ad29cdef3b035fa1862a4d6d93d4",
+  "examples/reverse/kernel.cu": "69a0e0ea33eaf2da606f28992517133ffb5e8d5fb5aa241c0d433b9449fad53f",
+  "examples/reverse/reference.py": "6e307197ded0a39b24c38595bbdc6c9604beb911375294d9148a70c292d25b3a",
+  "examples/reverse/task.json": "12da8cd8267e103b28a59b57e216a90cbb1f1f7a9cb5de5897b46fd5db253148",
+  "examples/matmul/kernel.cu": "1497bd1ea104c8891109c32f8a167bce6b2ed261d9d7bfd56035051c96fa6f4c",
+  "examples/matmul/reference.py": "30b9142fd46d89e688f008fb5b63688378f30b272a5b796231c4d518c4902b53",
+  "examples/matmul/task.json": "a1c28ec23b2dba263c03812c143a34e2acedbeeb0479f3bda6c3921e783a8645"
+}

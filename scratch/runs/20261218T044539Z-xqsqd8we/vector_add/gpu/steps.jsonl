@@ -1,0 +1,1 @@
+{"command": "python3 scratch/gpu.py vector_add scratch/runs/20261218T044539Z-xqsqd8we/vector_add/gpu", "cwd": ".", "log": "gpu.log", "exit_code": 0}

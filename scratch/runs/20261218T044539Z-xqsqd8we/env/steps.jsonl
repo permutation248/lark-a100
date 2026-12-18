@@ -1,0 +1,4 @@
+{"command": "python3 --version", "cwd": ".", "log": "python3.log", "exit_code": 0}
+{"command": "nvcc --version", "cwd": ".", "log": "nvcc.log", "exit_code": 0}
+{"command": "nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.free,utilization.gpu --format=csv", "cwd": ".", "log": "nvidia-smi.log", "exit_code": 0}
+{"command": "python3 -c 'import torch; print(torch.__version__)'", "cwd": ".", "log": "torch.log", "exit_code": 0}

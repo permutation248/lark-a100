@@ -1,0 +1,8 @@
+--- a/examples/vector_add/kernel.cu
++++ b/examples/vector_add/kernel.cu
+@@ -1,4 +1,4 @@
+ extern "C" __global__ void vector_add(const float* x, const float* y, float* out) {
+     int i = blockIdx.x * blockDim.x + threadIdx.x;
+-    out[i] = x[i] + y[i];
++    out[i] = x[i] - y[i];
+ }
