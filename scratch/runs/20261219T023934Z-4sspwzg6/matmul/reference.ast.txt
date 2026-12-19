@@ -1,0 +1,24 @@
+Module(
+  body=[
+    Import(
+      names=[
+        alias(name='torch')]),
+    FunctionDef(
+      name='reference',
+      args=arguments(
+        posonlyargs=[],
+        args=[
+          arg(arg='a'),
+          arg(arg='b')],
+        kwonlyargs=[],
+        kw_defaults=[],
+        defaults=[]),
+      body=[
+        Return(
+          value=BinOp(
+            left=Name(id='a', ctx=Load()),
+            op=MatMult(),
+            right=Name(id='b', ctx=Load())))],
+      decorator_list=[],
+      type_params=[])],
+  type_ignores=[])

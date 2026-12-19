@@ -1,0 +1,96 @@
+{
+  "stage": "Python preflight",
+  "reason": "equivalence",
+  "inspect_exit": 2,
+  "verify_exit": 2,
+  "check": "未执行",
+  "lean": "未执行",
+  "certificate": false,
+  "diagnostic": "REFUSED: equivalence: symbolic output differs from reference; no certificate issued",
+  "explanation": "索引仍在界内，但计算变成 A @ Bᵀ。若 A 为单位矩阵、B=[[1,2],[3,4]]，则 out[0,1] 应为 2，错误版本得到 3。",
+  "witness": {
+    "flat_index": 0,
+    "actual": [
+      "bin",
+      "add",
+      [
+        "bin",
+        "add",
+        [
+          "lit",
+          0,
+          1
+        ],
+        [
+          "bin",
+          "mul",
+          [
+            "input",
+            0,
+            0
+          ],
+          [
+            "input",
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        "bin",
+        "mul",
+        [
+          "input",
+          0,
+          1
+        ],
+        [
+          "input",
+          1,
+          1
+        ]
+      ]
+    ],
+    "spec": [
+      "bin",
+      "add",
+      [
+        "bin",
+        "add",
+        [
+          "lit",
+          0,
+          1
+        ],
+        [
+          "bin",
+          "mul",
+          [
+            "input",
+            0,
+            0
+          ],
+          [
+            "input",
+            1,
+            0
+          ]
+        ]
+      ],
+      [
+        "bin",
+        "mul",
+        [
+          "input",
+          0,
+          1
+        ],
+        [
+          "input",
+          1,
+          2
+        ]
+      ]
+    ]
+  }
+}

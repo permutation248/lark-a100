@@ -1,0 +1,11 @@
+--- a/examples/matmul/kernel.cu
++++ b/examples/matmul/kernel.cu
+@@ -5,7 +5,7 @@
+     int k = 0;
+     float acc = 0.0f;
+     while (k < 2) {
+-        acc = acc + a[row * 2 + k] * b[k * 2 + col];
++        acc = acc + a[row * 2 + k] * b[col * 2 + k];
+         k++;
+     }
+     out[i] = acc;

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "status": "verified",
+  "paper": "https://arxiv.org/abs/2611.02028",
+  "implementation": "independent bounded scalar profile",
+  "task": {
+    "name": "matmul",
+    "entry": "matmul",
+    "language": "cuda",
+    "buffers": [
+      {
+        "name": "a",
+        "role": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32"
+      },
+      {
+        "name": "b",
+        "role": "input",
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32"
+      },
+      {
+        "name": "out",
+        "role": "output",
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float32"
+      }
+    ],
+    "grid": 1,
+    "block": 4,
+    "warp": 32,
+    "fuel": [
+      128,
+      16,
+      16,
+      16
+    ]
+  },
+  "trusted_assumptions": [
+    "Lean 4.19.0, its kernel and standard axioms (actual dependencies printed below)",
+    "The pinned scalar GPU machine and its per-operation definitions",
+    "Python CUDA/HIP parser, fixed lowering, and token read-back formatter",
+    "Python PyTorch AST formalization of the independent reference module",
+    "Host launch geometry, contiguous float32 layouts, aligned and disjoint named buffers",
+    "Exact arithmetic interpretation: floating-point rounding and numerical error are outside the theorem",
+    "Race-free phase reduction from the sequential folds to GPU interleavings (external metatheory)"
+  ],
+  "scope": [
+    "Bounded, concrete shapes and one-dimensional launches; all input scalar values",
+    "Only float32 buffers; scalar +, -, *, max; exact nonnegative int32 index arithmetic",
+    "Warp/block/grid folds; CUDA/HIP frontend exposes block barriers, full warp barriers, and halt",
+    "No PTX, tensor-core collectives, async operations, atomics, data-dependent control, or numerical guarantee",
+    "Full hardware conformance is not established; finite MI300X scalar samples are separate evidence",
+    "Syntactic segment grouping and repetition; no general induction-based loop segmentation",
+    "Only computations with the same scalar expression structure currently prove automatically"
+  ],
+  "source_readback": true,
+  "model_sha256": "20aeff0bb4da384fd55a636a85ccd24b742ce890629300cb2fc8cc524e02b12e",
+  "model_profile": "scalar-v1",
+  "files": {
+    "Main.lean": "a0c8184d85b1dc72f34ab209d97d72a240af1d016e607ace7a4bca3af9d698d7",
+    "kernel.cu": "1497bd1ea104c8891109c32f8a167bce6b2ed261d9d7bfd56035051c96fa6f4c",
+    "reference.py": "30b9142fd46d89e688f008fb5b63688378f30b272a5b796231c4d518c4902b53",
+    "task.json": "a1c28ec23b2dba263c03812c143a34e2acedbeeb0479f3bda6c3921e783a8645",
+    "translation.json": "bb78dc9466d411b23e05c2ae0e93d5dc18dbdbaed672f7598a6b0e55d8e89b6a",
+    "proposal.json": "c8e5c21a126e8270fd64dce677f2b5c6831363aff706484434aaf90adef4b251",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "a3026ce1c2248600aa213c68023e6c54895e2a1a1200617947d1c115646df0c1"
+  },
+  "axiom_audit": "'LarkCertificate.segmentation_data' depends on axioms: [propext, Quot.sound]\n'LarkCertificate.segmentation' depends on axioms: [propext, Quot.sound]\n'LarkCertificate.race_free' does not depend on any axioms\n'LarkCertificate.segment_equivalence' depends on axioms: [propext, Quot.sound]\n'LarkCertificate.kernel_eq_spec' depends on axioms: [propext, Quot.sound]\n'LarkCertificate.kernel_eq_spec_pre' depends on axioms: [propext, Quot.sound]\n",
+  "attempts": [
+    {
+      "attempt": 1,
+      "accepted": true
+    }
+  ],
+  "accesses": 20,
+  "numerical_testing": "not performed; proof concerns exact operations",
+  "recheck": "lake build (or lean Main.lean); lark check also validates source and artifact binding"
+}
