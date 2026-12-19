@@ -1,0 +1,901 @@
+{
+  "status": "passed",
+  "passed": true,
+  "started_at_utc": "2026-12-19T04:24:19.512705+00:00",
+  "driver_api": {
+    "module_loader": "cuModuleLoad",
+    "launch": "cuLaunchKernel",
+    "synchronize": "cuCtxSynchronize",
+    "library": "libcuda.so.1",
+    "cuda_jit_disk_cache_disabled": true
+  },
+  "launch": {
+    "entry": "induction_gemm_cuda_1_64_256_512",
+    "grid": [
+      32768,
+      1,
+      1
+    ],
+    "block": [
+      1,
+      1,
+      1
+    ],
+    "shared_mem_bytes": 0
+  },
+  "tolerances": {
+    "pytorch": {
+      "atol": 0.001,
+      "rtol": 0.001
+    },
+    "ordered": {
+      "atol": 0.0,
+      "rtol": 0.0
+    }
+  },
+  "pytorch_version": "2.7.0+cu126",
+  "reference_device": "cpu",
+  "binary_layout": "raw little-endian IEEE FP16/FP32, row-major contiguous, shapes recorded per file",
+  "case_count": 8,
+  "actual_gpu_launches": 8,
+  "cases": [
+    {
+      "name": "zeros",
+      "seed": null,
+      "description": "A 和 B 全零",
+      "started_at_utc": "2026-12-19T04:24:23.190898+00:00",
+      "files": {
+        "a": {
+          "path": "cases/00-zeros/a.f16",
+          "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/00-zeros/b.f16",
+          "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/00-zeros/pytorch.f16",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/00-zeros/ordered.f16",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/00-zeros/ordered_fp32.f32",
+          "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/00-zeros/gpu.f16",
+          "sha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0004933581221848726,
+      "finished_at_utc": "2026-12-19T04:24:23.221034+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "sparse-row-column-markers",
+      "seed": null,
+      "description": "稀疏 one-hot A 与带行列标记的 B",
+      "started_at_utc": "2026-12-19T04:24:23.234212+00:00",
+      "files": {
+        "a": {
+          "path": "cases/01-sparse-row-column-markers/a.f16",
+          "sha256": "99b7203d472a92f331690febbe16b850f75c55b273ea656a3e5719d989e8f685",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/01-sparse-row-column-markers/b.f16",
+          "sha256": "b0607a0a9194016fdc3c96c4df5a153feaf266dc3dc60104f938f4d11d83566b",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/01-sparse-row-column-markers/pytorch.f16",
+          "sha256": "4266f907ad3797114799a754db384e632e4c70165b5bb318c3d44320b17f3fc7",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/01-sparse-row-column-markers/ordered.f16",
+          "sha256": "4266f907ad3797114799a754db384e632e4c70165b5bb318c3d44320b17f3fc7",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/01-sparse-row-column-markers/ordered_fp32.f32",
+          "sha256": "adea54572720efa02692288177aa2f2b32b3f01a1a0c19f0b89ad538c5136315",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/01-sparse-row-column-markers/gpu.f16",
+          "sha256": "4266f907ad3797114799a754db384e632e4c70165b5bb318c3d44320b17f3fc7",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0007771940436214209,
+      "finished_at_utc": "2026-12-19T04:24:23.256630+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "alternating-signs",
+      "seed": null,
+      "description": "交错正负号和精确二进制分数，包含抵消",
+      "started_at_utc": "2026-12-19T04:24:23.268847+00:00",
+      "files": {
+        "a": {
+          "path": "cases/02-alternating-signs/a.f16",
+          "sha256": "6e24793dff417a38c6e50aa9dc15c90da1d16ba4ced8a19334a2d3d49f37ac75",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/02-alternating-signs/b.f16",
+          "sha256": "e3d3736d609826add1f7995d60888e7aea348b26d07fb5059262db132b441aac",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/02-alternating-signs/pytorch.f16",
+          "sha256": "e969d6587716199e178721f0f2357d22b226570a09f4cbac39b7b453e5030b28",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/02-alternating-signs/ordered.f16",
+          "sha256": "e969d6587716199e178721f0f2357d22b226570a09f4cbac39b7b453e5030b28",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/02-alternating-signs/ordered_fp32.f32",
+          "sha256": "fc230a00af76ef77af1f6b74d7afd7aacf67e8bf0098ee63a7ac93b119b43b1d",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/02-alternating-signs/gpu.f16",
+          "sha256": "e969d6587716199e178721f0f2357d22b226570a09f4cbac39b7b453e5030b28",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0008154672104865313,
+      "finished_at_utc": "2026-12-19T04:24:23.291278+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "sparse-boundary-indices",
+      "seed": null,
+      "description": "K、C 行列的首末边界索引",
+      "started_at_utc": "2026-12-19T04:24:23.296284+00:00",
+      "files": {
+        "a": {
+          "path": "cases/03-sparse-boundary-indices/a.f16",
+          "sha256": "9c4cf80a1cc9a5f35b70efa51eb931ef77975d08852202abe734eed8d6518d24",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/03-sparse-boundary-indices/b.f16",
+          "sha256": "d5747599dad2fc6bfcf8b0524afb06160fef176f239e6eb9c2a86d70a8a01a06",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/03-sparse-boundary-indices/pytorch.f16",
+          "sha256": "bfa68c9084c7e32bd35073d3cfd8deb0227a4ee256c76c0d5e5f243e51807733",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/03-sparse-boundary-indices/ordered.f16",
+          "sha256": "bfa68c9084c7e32bd35073d3cfd8deb0227a4ee256c76c0d5e5f243e51807733",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/03-sparse-boundary-indices/ordered_fp32.f32",
+          "sha256": "2f9d751a8df074a6802b4d5351a598b3ec6748ca26e6dae2740bc4c33b53ab04",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/03-sparse-boundary-indices/gpu.f16",
+          "sha256": "bfa68c9084c7e32bd35073d3cfd8deb0227a4ee256c76c0d5e5f243e51807733",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0006369519978761673,
+      "finished_at_utc": "2026-12-19T04:24:23.321089+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "random-seed-0",
+      "seed": 0,
+      "description": "固定种子正态分布 FP32 采样后转 FP16",
+      "started_at_utc": "2026-12-19T04:24:23.329241+00:00",
+      "files": {
+        "a": {
+          "path": "cases/04-random-seed-0/a.f16",
+          "sha256": "6f5b335a93af7433bf8c34c1a8b768ed79837c4a4d2ce8897837e5b882fccb79",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/04-random-seed-0/b.f16",
+          "sha256": "743bfb840e8ae4e92f1cbe06c47b152e221fc071e7fd89fd9d5bfb412b389830",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/04-random-seed-0/pytorch.f16",
+          "sha256": "79d9af2ab88396d1095e42166fad769473217172d0ac7f49b95efc2bcf5a119a",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/04-random-seed-0/ordered.f16",
+          "sha256": "79d9af2ab88396d1095e42166fad769473217172d0ac7f49b95efc2bcf5a119a",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/04-random-seed-0/ordered_fp32.f32",
+          "sha256": "6644b2ed8f1fc2ae4bf3ae03f3a607ff8bdfcf5e99d8d21691b3e3ac6c9b8db6",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/04-random-seed-0/gpu.f16",
+          "sha256": "79d9af2ab88396d1095e42166fad769473217172d0ac7f49b95efc2bcf5a119a",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.00040116789750754833,
+      "finished_at_utc": "2026-12-19T04:24:23.350272+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "random-seed-7",
+      "seed": 7,
+      "description": "固定种子正态分布 FP32 采样后转 FP16",
+      "started_at_utc": "2026-12-19T04:24:23.356926+00:00",
+      "files": {
+        "a": {
+          "path": "cases/05-random-seed-7/a.f16",
+          "sha256": "b966692741254d1c4dd8eb4aa7a58431a407a5218009cf4ed1699ae50f554c67",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/05-random-seed-7/b.f16",
+          "sha256": "ca64da7b616e2c98d15d76584adc605c21422d81a300b8efafe523671a97dbee",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/05-random-seed-7/pytorch.f16",
+          "sha256": "e1a5d08012bf236423148cb2e39f11dacb205bf42ac786b3fdb656759c8bf14f",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/05-random-seed-7/ordered.f16",
+          "sha256": "e1a5d08012bf236423148cb2e39f11dacb205bf42ac786b3fdb656759c8bf14f",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/05-random-seed-7/ordered_fp32.f32",
+          "sha256": "c39103d23c0ded9ba24f820acfa200fe1f96572e8ae218e0fd8049d69fc6af76",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/05-random-seed-7/gpu.f16",
+          "sha256": "e1a5d08012bf236423148cb2e39f11dacb205bf42ac786b3fdb656759c8bf14f",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0003777008969336748,
+      "finished_at_utc": "2026-12-19T04:24:23.379095+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "random-seed-42",
+      "seed": 42,
+      "description": "固定种子正态分布 FP32 采样后转 FP16",
+      "started_at_utc": "2026-12-19T04:24:23.386745+00:00",
+      "files": {
+        "a": {
+          "path": "cases/06-random-seed-42/a.f16",
+          "sha256": "c9e2c340238418edfb099d2dd0d0fc363a87756dfc3cd65690eef685dc529265",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/06-random-seed-42/b.f16",
+          "sha256": "a27f8be37e37bf7a9b28b05f1449b46929872fe12ea682d20bb7a8471ca4f688",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/06-random-seed-42/pytorch.f16",
+          "sha256": "da8ca7d57ca683a6fff16c3f935fd4481205c3c4d95fb91c9017d6f033d8ac94",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/06-random-seed-42/ordered.f16",
+          "sha256": "da8ca7d57ca683a6fff16c3f935fd4481205c3c4d95fb91c9017d6f033d8ac94",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/06-random-seed-42/ordered_fp32.f32",
+          "sha256": "11d6dfd94b4ca8cac7fca117e06ce617c13fb5e7c43d2cf7e311ed652a872597",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/06-random-seed-42/gpu.f16",
+          "sha256": "da8ca7d57ca683a6fff16c3f935fd4481205c3c4d95fb91c9017d6f033d8ac94",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.00039194896817207336,
+      "finished_at_utc": "2026-12-19T04:24:23.409783+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "random-seed-2026",
+      "seed": 2026,
+      "description": "固定种子正态分布 FP32 采样后转 FP16",
+      "started_at_utc": "2026-12-19T04:24:23.416232+00:00",
+      "files": {
+        "a": {
+          "path": "cases/07-random-seed-2026/a.f16",
+          "sha256": "f7f39448317c483147b7fe949cd39bd8e3dd9b3cc6d04fd8854618df36d45253",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float16",
+          "nbytes": 32768
+        },
+        "b": {
+          "path": "cases/07-random-seed-2026/b.f16",
+          "sha256": "4644d6e461c6ed3fbbf5f8a9e5b58c1832e7411d6223a92d20789786dae26edd",
+          "shape": [
+            256,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 262144
+        },
+        "pytorch": {
+          "path": "cases/07-random-seed-2026/pytorch.f16",
+          "sha256": "622af90bafdca6db47e0afe5df66103a4a3a36387d7b98a63b49af0ae2940b29",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered": {
+          "path": "cases/07-random-seed-2026/ordered.f16",
+          "sha256": "622af90bafdca6db47e0afe5df66103a4a3a36387d7b98a63b49af0ae2940b29",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        },
+        "ordered_fp32": {
+          "path": "cases/07-random-seed-2026/ordered_fp32.f32",
+          "sha256": "31bc2e03d4b327c615386f7129583273dad2b0c8947d99df9294fa629fd7390e",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float32",
+          "nbytes": 131072
+        },
+        "gpu": {
+          "path": "cases/07-random-seed-2026/gpu.f16",
+          "sha256": "622af90bafdca6db47e0afe5df66103a4a3a36387d7b98a63b49af0ae2940b29",
+          "shape": [
+            64,
+            512
+          ],
+          "dtype": "float16",
+          "nbytes": 65536
+        }
+      },
+      "launch_seconds": 0.0005682290066033602,
+      "finished_at_utc": "2026-12-19T04:24:23.437183+00:00",
+      "comparisons": {
+        "pytorch": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        },
+        "ordered": {
+          "checked_outputs": 32768,
+          "max_abs_error": 0.0,
+          "exceeded_count": 0,
+          "nonfinite_count": 0,
+          "numerical_difference_count": 0,
+          "bit_mismatch_count": 0,
+          "first_difference": null,
+          "first_exceedance": null,
+          "first_bit_difference": null,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "max_abs_error": {
+    "pytorch": 0.0,
+    "ordered": 0.0
+  },
+  "passed_count": 8,
+  "numerical_scope": "Eight finite input pairs, all outputs checked; no IEEE proof or universal hardware claim.",
+  "task": {
+    "name": "induction_gemm_cuda_1_64_256_512",
+    "entry": "induction_gemm_cuda_1_64_256_512",
+    "language": "cuda",
+    "buffers": [
+      {
+        "name": "a",
+        "role": "input",
+        "shape": [
+          64,
+          256
+        ],
+        "dtype": "float16"
+      },
+      {
+        "name": "b",
+        "role": "input",
+        "shape": [
+          256,
+          512
+        ],
+        "dtype": "float16"
+      },
+      {
+        "name": "out",
+        "role": "output",
+        "shape": [
+          64,
+          512
+        ],
+        "dtype": "float16"
+      }
+    ],
+    "launch": {
+      "grid": 32768,
+      "block": 1,
+      "warp": 32
+    },
+    "fuel": [
+      1030,
+      1,
+      1,
+      1
+    ]
+  },
+  "input_bindings": {
+    "kernel.ptx": "896f2337328f9bb0b62975117174405f0eab90560fe91c672beb31094e86c74c",
+    "reference.py": "18cc07d00af098bcc9c2d94fb5b3805f4264c810d64ca9814c07e9e25f0db466",
+    "contract.json": "2a2eb23fa4daf7b7a97bb7024e2e53648952698b0f6747e5609e89f3b4309f41"
+  },
+  "ptx_sha256": "896f2337328f9bb0b62975117174405f0eab90560fe91c672beb31094e86c74c",
+  "source_ptx_sha256": "896f2337328f9bb0b62975117174405f0eab90560fe91c672beb31094e86c74c",
+  "loaded_ptx_path": "/data/home/wupeihan/projects/lark-a100/scratch/runs/ptx_gemm_fp16_m64_n512_k256_sm80/20261219T041902Z_c201b465_p_cr_zi0/export/kernel.ptx",
+  "archived_ptx_path": "../export/kernel.ptx",
+  "reference_threads": 1,
+  "reference_matmul_precision": "highest",
+  "device": {
+    "index": 1,
+    "shared": false,
+    "peak_used_mib": 0,
+    "peak_util_pct": 0,
+    "uuid": "GPU-661cbbc4-959b-9ffc-e157-ea5ba9d92176",
+    "name": "NVIDIA A100-PCIE-40GB",
+    "driver_version": "580.126.20",
+    "selected_at_utc": "2026-12-19T04:24:22.522298+00:00",
+    "cuda_visible_devices": "GPU-661cbbc4-959b-9ffc-e157-ea5ba9d92176",
+    "selected_memory_used_mib": 0,
+    "selected_memory_free_mib": 40441,
+    "selected_utilization_pct": 0,
+    "visible_cuda_ordinal": 0,
+    "selected_has_active_compute": false,
+    "driver_api_version": 13000,
+    "sm": 80
+  },
+  "finished_at_utc": "2026-12-19T04:24:23.602198+00:00",
+  "wall_seconds": 4.089450740953907
+}

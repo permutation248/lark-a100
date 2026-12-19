@@ -1,4 +1,0 @@
-{"command": "python3 -m lark_kernels inspect examples/reverse/kernel.cu --reference examples/reverse/reference.py --task examples/reverse/task.json", "cwd": ".", "log": "inspect.log", "exit_code": 0}
-{"command": "python3 -m lark_kernels verify examples/reverse/kernel.cu --reference examples/reverse/reference.py --task examples/reverse/task.json --output scratch/runs/20261218T044343Z-4oehgl2z/reverse/cert", "cwd": ".", "log": "verify.log", "exit_code": 0}
-{"command": "python3 -m lark_kernels check scratch/runs/20261218T044343Z-4oehgl2z/reverse/cert", "cwd": ".", "log": "check.log", "exit_code": 0}
-{"command": "lean Main.lean", "cwd": "scratch/runs/20261218T044343Z-4oehgl2z/reverse/cert", "log": "lean.log", "exit_code": 0}

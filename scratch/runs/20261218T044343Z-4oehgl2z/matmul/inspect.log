@@ -1,7 +1,0 @@
-{
-  "status": "preflight-only",
-  "certificate": false,
-  "instructions": 11,
-  "accesses": 20,
-  "source_readback": true
-}

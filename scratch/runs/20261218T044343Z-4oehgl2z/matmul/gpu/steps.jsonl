@@ -1,1 +1,0 @@
-{"command": "python3 scratch/gpu.py matmul scratch/runs/20261218T044343Z-4oehgl2z/matmul/gpu", "cwd": ".", "log": "gpu.log", "exit_code": 75}

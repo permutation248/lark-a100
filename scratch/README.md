@@ -8,8 +8,8 @@ bash scratch/mini_ptx_gemm.sh
 
 该入口独立复现 [上游 PTX GEMM 专用证明](../reproduction/ptx/MATRIX.md)，从固定 PTX、PyTorch 规约和 contract 开始，重新生成 Lean 证明、独立重放、四项 Lean 源绑定负例、归档重放及 A100 原始 PTX 数值测试。使用 CUDA Driver API 直接加载证书中的 PTX，保留两种 CPU 参考值、全部输入输出、误差和执行日志。
 
-- [本轮完整结果（20261219T035222Z_5ac35962_jaw_0j6f）](runs/ptx_gemm_fp16_m64_n512_k256_sm80/20261219T035222Z_5ac35962_jaw_0j6f/README.md)
-- [本轮验收摘要](runs/ptx_gemm_fp16_m64_n512_k256_sm80/20261219T035222Z_5ac35962_jaw_0j6f/summary.json)
+- [本轮完整结果（20261219T041902Z_c201b465_p_cr_zi0）](runs/ptx_gemm_fp16_m64_n512_k256_sm80/20261219T041902Z_c201b465_p_cr_zi0/README.md)
+- [本轮验收摘要](runs/ptx_gemm_fp16_m64_n512_k256_sm80/20261219T041902Z_c201b465_p_cr_zi0/summary.json)
 - 后续批次按 `scratch/runs/ptx_gemm_fp16_m64_n512_k256_sm80/<UTC时间>_<基线短SHA>_<随机后缀>/` 独立保存。默认等待可用 A100 最多 900 秒，可用 `LARK_WAIT_SECONDS` 调整等待时长。
 
 ## 原有 CUDA 标量案例
@@ -20,7 +20,7 @@ bash scratch/mini_ptx_gemm.sh
 bash scratch/mini.sh
 ```
 
-**先读 [A100 实测记录](RESULTS.md)，再跟着 [VectorAdd 源码讲解](SOURCE.md) 阅读程序和证明。** 使用的是 [harsh-nod/lark 的 0911ad6](https://github.com/harsh-nod/lark/tree/0911ad6ec09aea6bc9dd37ae4526165a531e62c1)，即论文方法的第三方受限实现。上游文件和历史保留原样。下文只涉及三个固定形状的 CUDA 例子。
+当前 `scratch/runs/` 仅保留最新 Full-size PTX GEMM 运行结果。原有小型案例的源码及 [VectorAdd 源码讲解](SOURCE.md) 仍可用于学习。 使用的是 [harsh-nod/lark 的 0911ad6](https://github.com/harsh-nod/lark/tree/0911ad6ec09aea6bc9dd37ae4526165a531e62c1)，即论文方法的第三方受限实现。上游文件和历史保留原样。下文只涉及三个固定形状的 CUDA 例子。
 
 ## 拆开运行
 

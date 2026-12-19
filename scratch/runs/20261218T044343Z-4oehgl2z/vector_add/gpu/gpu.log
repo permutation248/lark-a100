@@ -1,6 +1,0 @@
-【GPU 数值测试】vector_add  shape=[4]  grid=2  block=2
-$ nvcc -arch=sm_80 -O3 -std=c++17 -Iexamples/vector_add -DTASK_ENTRY=vector_add -DTASK_INPUTS=2 -DTASK_ELEMS=4 -DTASK_GRID=2 -DTASK_BLOCK=2 scratch/host.cu -o scratch/runs/20261218T044343Z-4oehgl2z/vector_add/gpu/host
-$ nvcc -arch=sm_80 -O3 -std=c++17 --ptx examples/vector_add/kernel.cu -o scratch/runs/20261218T044343Z-4oehgl2z/vector_add/gpu/kernel.ptx
-$ cuobjdump --dump-sass scratch/runs/20261218T044343Z-4oehgl2z/vector_add/gpu/host
-SASS 已导出
-【未执行】未找到满足负载限制的 A100，未启动 CUDA。

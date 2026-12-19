@@ -1,4 +1,0 @@
-nvcc -arch=sm_80 -O3 -std=c++17 -Iexamples/matmul -DTASK_ENTRY=matmul -DTASK_INPUTS=2 -DTASK_ELEMS=4 -DTASK_GRID=1 -DTASK_BLOCK=4 scratch/host.cu -o scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/host
-nvcc -arch=sm_80 -O3 -std=c++17 --ptx examples/matmul/kernel.cu -o scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/kernel.ptx
-cuobjdump --dump-sass scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/host
-scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/host scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/inputs.f32 scratch/runs/20261219T023934Z-4sspwzg6/matmul/gpu/outputs.f32

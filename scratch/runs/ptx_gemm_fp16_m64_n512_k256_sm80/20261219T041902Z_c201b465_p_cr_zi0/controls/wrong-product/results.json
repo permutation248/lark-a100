@@ -1,0 +1,22 @@
+{
+  "control": "wrong-product",
+  "reader_accepted": true,
+  "source_fragments_changed": 1,
+  "source_sha256": "e03a2cde17799fd19d8158c651973ba82a11f7d7f22c5aac6712893607273208",
+  "main_sha256": "746de6e58639f460b96d6fdc07953a97116f28cd54d5b7961c1cf284c290b759",
+  "PTX_instructions": 171,
+  "Lean": {
+    "exit_code": 1,
+    "timed_out": false,
+    "seconds": 5.123931376961991,
+    "log_sha256": "361acf38dc135b6d879873bd8eefef26f32f8ad4dd3bbbae42ee468dc63868d9",
+    "command": [
+      "/data/home/wupeihan/.local/opt/lean-4.19.0-linux/bin/lean",
+      "Main.lean"
+    ],
+    "timeout_seconds": 180
+  },
+  "channel": "source-program-equality-proof-refused",
+  "general_kernel_falsity_claim": false,
+  "all_shapes_dtypes_geometry_and_CUDA_fuel_unchanged": true
+}

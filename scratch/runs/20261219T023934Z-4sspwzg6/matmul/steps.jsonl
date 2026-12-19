@@ -1,4 +1,0 @@
-{"command": "python3 -m lark_kernels inspect examples/matmul/kernel.cu --reference examples/matmul/reference.py --task examples/matmul/task.json", "cwd": ".", "log": "inspect.log", "exit_code": 0}
-{"command": "python3 -m lark_kernels verify examples/matmul/kernel.cu --reference examples/matmul/reference.py --task examples/matmul/task.json --output scratch/runs/20261219T023934Z-4sspwzg6/matmul/cert", "cwd": ".", "log": "verify.log", "exit_code": 0}
-{"command": "python3 -m lark_kernels check scratch/runs/20261219T023934Z-4sspwzg6/matmul/cert", "cwd": ".", "log": "check.log", "exit_code": 0}
-{"command": "lean Main.lean", "cwd": "scratch/runs/20261219T023934Z-4sspwzg6/matmul/cert", "log": "lean.log", "exit_code": 0}

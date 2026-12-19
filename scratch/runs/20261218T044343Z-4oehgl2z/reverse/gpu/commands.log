@@ -1,3 +1,0 @@
-nvcc -arch=sm_80 -O3 -std=c++17 -Iexamples/reverse -DTASK_ENTRY=reverse -DTASK_INPUTS=1 -DTASK_ELEMS=4 -DTASK_GRID=1 -DTASK_BLOCK=4 scratch/host.cu -o scratch/runs/20261218T044343Z-4oehgl2z/reverse/gpu/host
-nvcc -arch=sm_80 -O3 -std=c++17 --ptx examples/reverse/kernel.cu -o scratch/runs/20261218T044343Z-4oehgl2z/reverse/gpu/kernel.ptx
-cuobjdump --dump-sass scratch/runs/20261218T044343Z-4oehgl2z/reverse/gpu/host

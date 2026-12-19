@@ -1,9 +1,0 @@
---- a/examples/reverse/kernel.cu
-+++ b/examples/reverse/kernel.cu
-@@ -2,6 +2,5 @@
-     __shared__ float staged[4];
-     int i = threadIdx.x;
-     staged[i] = x[i];
--    __syncthreads();
-     out[i] = staged[3 - i];
- }

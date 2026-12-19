@@ -2,7 +2,7 @@
 
 本文对应 [harsh-nod/lark 的提交 0911ad6](https://github.com/harsh-nod/lark/tree/0911ad6ec09aea6bc9dd37ae4526165a531e62c1)，只追踪普通 `verify` 的 CUDA 标量路径（`scalar-v1`）。这份第三方实现固定了向量长度 4 和一次启动的形状。**Lean 要证明的是，对任意输入值，在这台抽象机器上执行都成功、无数据竞争，且所有输出等于规格。** A100 上的数值测试另有输入样本和误差记录。
 
-本次生成的 [VectorAdd 证书](runs/20261218T044343Z-4oehgl2z/vector_add/cert/Main.lean#L387-L449) 可直接对照下文。自行重跑后，在 VS Code 打开 `scratch/runs/<批次>/vector_add/cert/Main.lean`，用“转到行”依次看 **390、394、432、355** 行。先看程序与目标输出，再看最终定理和它展开后的准确含义。下文的 `Main.lean` 行号均指使用该提交和默认策略新生成的 VectorAdd 证书。其他文件链接相对仓库内的 `scratch/SOURCE.md`。
+重新运行 VectorAdd 后，在 VS Code 打开 `scratch/runs/<批次>/vector_add/cert/Main.lean`，用“转到行”依次看 **390、394、432、355** 行。先看程序与目标输出，再看最终定理和它展开后的准确含义。下文的 `Main.lean` 行号均指使用该提交和默认策略新生成的 VectorAdd 证书。其他文件链接相对仓库内的 `scratch/SOURCE.md`。
 
 ```text
 reference.py ── ast.parse ── SpecReader ── 4 个符号表达式 ── lean_spec ── spec
