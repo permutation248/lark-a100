@@ -1,0 +1,6 @@
+'LarkPtxMatrixCertificate.source_program' does not depend on any axioms
+'LarkPtxMatrixCertificate.reference_body' does not depend on any axioms
+'LarkPtxMatrixCertificate.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LarkPtxMatrixCertificate.race_free' depends on axioms: [propext, Quot.sound]
+'LarkPtxMatrixCertificate.segment_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LarkPtxMatrixCertificate.kernel_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

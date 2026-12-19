@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "fresh-source-only-PTX-GEMM-proof-replay-passed",
+  "recording_manifest_sha256": "e9af7fdc27c83855abb310c96cf0bd8a011f15265d27355f17647a80c60bf705",
+  "fresh_export_manifest_sha256": "72c8648f3fc582a5cf608cdacbf01d8065d187a6194295443a7b6a4ae28a1620",
+  "main_sha256": "9d074157e0e7a818e8b90b0e2dea8062ec370dbd287371f9a3236f57cbb7f3f4",
+  "main_regenerated_identically": true,
+  "owned_modules_freshly_compiled": 5,
+  "old_owned_olean_cache_used": false,
+  "fresh_export_axiom_audits": {
+    "LarkPtxMatrixCertificate.source_program": [],
+    "LarkPtxMatrixCertificate.reference_body": [],
+    "LarkPtxMatrixCertificate.launch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LarkPtxMatrixCertificate.race_free": [
+      "Quot.sound",
+      "propext"
+    ],
+    "LarkPtxMatrixCertificate.segment_equivalence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LarkPtxMatrixCertificate.kernel_eq_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "positive_rechecks": 1,
+  "source_bound_proofs_added": 0,
+  "model_calls": 0,
+  "gpu_trials": 0,
+  "nvidia_execution": false,
+  "new_registered_source_certificates": 0,
+  "original_paper_fully_reproduced": false,
+  "scope": "Installed trusted SDK regenerates the identical Main from captured inputs and compiles all five owned modules from current matched source, then rechecks the kernel and axioms. Captured Python/Lean/oleans are data and are not executed/loaded. One existing development proof is rechecked, not a new kernel or NVIDIA experiment."
+}

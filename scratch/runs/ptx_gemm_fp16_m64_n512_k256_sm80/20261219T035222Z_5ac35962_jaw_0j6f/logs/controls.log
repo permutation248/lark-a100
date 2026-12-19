@@ -1,0 +1,4 @@
+{'control': 'wrong-product', 'reader_accepted': True, 'Lean_source_binding_refused': True}
+{'control': 'wrong-loop-counter-stride', 'reader_accepted': True, 'Lean_source_binding_refused': True}
+{'control': 'wrong-B-pointer-stride', 'reader_accepted': True, 'Lean_source_binding_refused': True}
+{'control': 'conflicting-output-address', 'reader_accepted': True, 'Lean_source_binding_refused': True}
